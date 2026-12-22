@@ -24,11 +24,6 @@ async def chat(
     current_user: User = Depends(deps.get_current_active_user),
     session: AsyncSession = Depends(get_db)
 ):
-    # TODO: Verify user has access to docs? 
-    # Current RAG implementation searches ALL chunks.
-    # We must filter by user_id in the search!
-    # Updating rag.py search function required for Multi-tenancy.
-    
     result = await rag.generate_rag_response(session, request.query, current_user.id, request.top_k)
     return result
 
